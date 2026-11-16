@@ -1,0 +1,14 @@
+---
+title: "Project Component 2"
+subtitle: "Cleaning and Processing"
+author: "Eli Trainor"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-tools: true
+jupyter: python3
+fontsize: 12pt
+---
+
+## Opening the data

@@ -1,6 +1,7 @@
 import os
 import re
 import pandas as pd
+import spacy
 from nltk.corpus import wordnet as wn
 
 HERE = os.path.dirname(__file__)   # the folder lin301.py lives in: data/
