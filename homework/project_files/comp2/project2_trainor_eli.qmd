@@ -11,4 +11,60 @@ jupyter: python3
 fontsize: 12pt
 ---
 
-## Opening the data
+### The Raw Data
+Since I am working with data contained in Google Sheets, all I have to do is download the sheets as .csv files, and I should be done. But this made me run into a problem later on when trying to merge the dataframes. So before I downloaded the files, I first manually renamed each collumn that was important (ie. "LASE" over the informant number collumn, "line_1.14"/"line_1.15" to make every line 1 unique, etc.) Then, I downloaded each of the 10 spreadsheets as .csv files. The end goal is to have a dataframe that includes *all* informants and *all* columns that contain use of the target pronouns.
+
+##### The Target Data
+Since I'm not interested in *all* the data in the raw files, I decided to filter out the data I don't need as part of the function that opens the data into python. So before opening the .csv files, I frst made a function that would scan for the target data, ie. the singular second person pronouns "thee, thou, thine," and "theeself."
+```{python}
+import pandas as pd
+import os
+
+sg2p = ["thee", "thou", "thine", "theeself"]    # a list of the target pronouns
+def has_2p(cell):
+    for word in cell.split():   # splits each word in each cell of a spreadsheet
+        if word in sg2p:        # if the word is one of the target pronouns
+            return True         
+    return False
+```
+
+### Opening in Python
+The following code is how I opened the .csv files into python. I used a function that would read the csv files, clean and filter them, and add them to a list. See the comments in the code for more explinations. 
+``` {python}
+def lase_csvdf(file):
+    df = pd.read_csv(file, usecols = lambda s: not (s=="" or ("Unnamed") in s)) # deletes unnamed columns
+    df = df.dropna(subset=["LASE"]).astype("str")  # gets rid of the notes at the bottom of each spreadsheet
+    df = df.fillna("")  # replace NaN with empty strings
+    df = df.set_index("LASE")   # set the index to the INF numbers for merging
+    all_sg2p = df.map(has_2p).any()     # searches for all second person singular pronouns
+    return df[all_sg2p[all_sg2p].keys()]    # returns a df with only the collumns containing the target pronouns
+
+dfs = []
+for file in os.listdir("raw_lase"):     # loops through all the .csv files in the folder
+    dfs.append(lase_csvdf("raw_lase/" + file))  # creates the customized df and adds it to a list of dfs
+```
+
+Next, I needed to merge all the dataframes into one master dataframe using the informant numbers as the index. After that, I saved the dataframe as a .csv and crosschecked it with the Google sheets to verift no data was lost.
+``` {python}
+lase_df = pd.merge(dfs[0], dfs[1], left_index=True, right_index=True, how="outer")  # merges the first 2 dfs to start
+for df in dfs[2:]:
+    lase_df = pd.merge(lase_df, df, left_index=True, right_index=True, how="outer") # merges each df in list together
+
+lase_df.to_csv("project2_trainor_eli.csv", encoding="utf-8-sig")     # saves the master df as a new .csv and keeps the INF numbers as the index
+```
+
+## Write-Up
+##### 1. The Raw Data
+To reiderate, my raw data comes from the Linguistic Atlas of Southern England from the *Linguistic Atlas Project* I am working as a research assistant on. The raw data is from research that I transcribed. The data did not change from component 1 other than how I ended up cleaning and sorting it.
+
+##### 2. Cleaning Steps
+Since the data was already in a .csv format, that took off a lot of cleaning steps we previously had to do with Alice in Wonderland. I had to rename thee collumns, delete empty collumns, and delete unneeded rows. Deleting unneeded columns meant removing comments that might have added additional information, but I don't anticipate this being much of a sacrifice.
+
+##### 3. The Clean Table
+The table I ended up with includes *all* informants (about 82, counting the "continued" rows). The collumns are target words the field workers were trying to elicit from the informants, which were not all necessarily targetting pronouns. The collumns in the clean table, however, include *only* the collumns in which the target pronouns occur with no minimum amount required (there are at least 2 collumns where "thee" occured only once by only 1 informant).
+
+##### 4. Still Messy
+I think I might need to delete the rows that are the "continued" rows at the top of the tablee because those are not additional informants *and* none of them include the target pronouns. But I think that is the only thing I want to change. 
+
+###### Note to Dr. Byrd
+Thank you for being patient for my submissions. I'm currently going through a medication change that is influencing my brain chemistry and ability to focus and give energy to work. I am working on it and I hope to be mostly caught up by the end of break.
