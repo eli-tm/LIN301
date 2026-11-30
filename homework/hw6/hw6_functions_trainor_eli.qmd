@@ -1,0 +1,134 @@
+---
+title: "Homework 6"
+subtitle: "Functions: Hawaiian Syllables"
+author: "Eli Trainor"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-tools: true
+jupyter: python3
+fontsize: 12pt
+---
+### Part 1: Functions
+
+To create the functions needed for this assignment, I wrote the code below within the lin301.py file.
+``` {python}
+vowels = ["a", "e", "i", "o", "u", "ā", "ē", "ī", "ō", "ū"]
+
+def is_vowel(letter):
+    if letter in vowels:
+        return True
+    return False
+
+def cv_pattern(word):
+    pattern = ""
+    for w in word:
+        if is_vowel(w) == True:
+            pattern = pattern + "V"
+        else:
+            pattern = pattern + "C"
+    return pattern
+
+def syllabify(word):
+    syllables = []
+    syllable = ""
+    for w in word:
+        if w in vowels:
+            syllable = syllable + w
+            syllables.append(syllable)
+            syllable = ""
+        else:
+            syllable += w
+    if syllable != "":
+        syllables.append(syllable)
+    result = ".".join(syllables)
+    return result
+
+def count_syllables(word):
+    syllables = []
+    syllable = ""
+    for w in word:
+        if w in vowels:
+            syllable = syllable + w
+            syllables.append(syllable)
+            syllable = ""
+        else:
+            syllable += w
+    if syllable != "":
+        syllables.append(syllable)
+    return len(syllables)
+```
+
+### Part 2: Explore!
+
+After saving my lin301.py file, I imported it and used the functions to create new columns.
+``` {python}
+import sys
+sys.path.append("../../data")
+from lin301 import *  
+import re
+import pandas as pd
+
+hawaiian_df = pd.read_csv("hawaiian_words.csv", encoding="utf-8")
+
+# Applying a cv_pattern column
+hawaiian_df['cv pattern'] = hawaiian_df['word'].apply(cv_pattern)
+# Applying a syllabify column
+hawaiian_df['syllables'] = hawaiian_df['word'].apply(syllabify)
+# Applying a syllable count column
+hawaiian_df['syllable count'] = hawaiian_df['word'].apply(count_syllables)
+
+print(hawaiian_df.head())
+```
+
+Next, I used the code below to answer the explore questions.
+``` {python}
+print("Average number of syllables per word:", hawaiian_df['syllable count'].mean())
+print("Most syllable word:", )
+hawaiian_df.sort_values('syllable count', ascending=False).head(1)
+print("Longest word:", hawaiian_df.loc[7, 'word'])
+print("Number of words per syllable count:", hawaiian_df.groupby('syllable count').size())
+```
+
+I then used the following code to make a second dataframe broken down by syllables.
+``` {python}
+syllable = ""
+syllables = []
+rows = []
+words = list(hawaiian_df['word'])
+
+for word in words:
+    for w in word:
+        if w in vowels:
+            syllable = syllable + w
+            syllables.append(syllable)
+            syllable = ""
+        else:
+            syllable = w
+    for s in syllables:
+        rows.append({"syllable": s, "word": word})
+        syllables = []
+
+syll_hawaiian_df = pd.DataFrame(rows)
+print(syll_hawaiian_df.head(10))
+```
+
+And then, to see which syllable was the most common, I ran this code below.
+``` {python}
+print("The 10 most common syllables:")
+syll_hawaiian_df.groupby('syllable').size().sort_values(ascending=False).head(10)
+```
+
+### Part 3: Trying English
+The functions for this assignment were built specifically with Hawaiian phonology in mind. When running the function with English, we get correct vowel identifications but incorrect syllable segmentations.
+``` {python}
+def eng_test(word):
+    print(word, ":", cv_pattern(word), syllabify(word))
+
+eng_test("banana")
+eng_test("splash")
+eng_test("strengths")
+```
+
+"Banana" is the only word that turns out correct. This is because all of the syllables in "banana" are open, just like Hawaiian. However, English allows for codas- as in, English syllables can end with consonants (up to 3!). That is why "strengths" is allowed as 1 syllable in English, but illegal in Hawaiian, and also why the code written for Hawaiian outputs "stre.ngths". 

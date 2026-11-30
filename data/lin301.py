@@ -6,6 +6,54 @@ from nltk.corpus import wordnet as wn
 
 HERE = os.path.dirname(__file__)   # the folder lin301.py lives in: data/
 
+# ====== HOMEWORK 6 ======
+vowels = ["a", "e", "i", "o", "u", "ā", "ē", "ī", "ō", "ū"]
+
+def is_vowel(letter):
+    if letter in vowels:
+        return True
+    return False
+
+def cv_pattern(word):
+    pattern = ""
+    for w in word:
+        if is_vowel(w) == True:
+            pattern = pattern + "V"
+        else:
+            pattern = pattern + "C"
+    return pattern
+
+def syllabify(word):
+    syllables = []
+    syllable = ""
+    for w in word:
+        if w in vowels:
+            syllable = syllable + w
+            syllables.append(syllable)
+            syllable = ""
+        else:
+            syllable += w
+    if syllable != "":
+        syllables.append(syllable)
+    result = ".".join(syllables)
+    return result
+
+def count_syllables(word):
+    syllables = []
+    syllable = ""
+    for w in word:
+        if w in vowels:
+            syllable = syllable + w
+            syllables.append(syllable)
+            syllable = ""
+        else:
+            syllable += w
+    if syllable != "":
+        syllables.append(syllable)
+    return len(syllables)
+# ====== HOMEWORK 6 ======
+
+
 def ttr(words):
     return len(set(words)) / len(words)
 

@@ -1,0 +1,29 @@
+---
+title: "Project Component 3"
+subtitle: "Preliminary Analysis"
+author: "Eli Trainor"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-tools: true
+jupyter: python3
+fontsize: 12pt
+---
+
+### Load and Check Data
+The additional cleaning I found I needed to do from component 3 is to delete the "cont'd" informant numbers from the rows. This is because "cont'd" is just a page 2 of the corresponding INF numbers, and since none of which contain the target pronouns, they don't add any valuable information to the analysis. To do this, I used *skiprows* to read the .csv without the rows that contain the unneeded data.
+``` {python}
+import pandas as pd
+lase_df = pd.read_csv("../comp2/project2_trainor_eli.csv", skiprows = lambda x: x in [1,2,3,4,5]) # skips the cont'd rows
+lase_df = lase_df.fillna("") # fills NaN with empty strings
+lase_df = lase_df.set_index("LASE") # sets the index to the INF numbers
+print(lase_df.head())
+```
+
+### Planning Analysis
+For my analysis, I am going to count how many times each target pronoun appeared in LASE. Then, I am going to find and save the informant numbers of the informants who used the target pronouns and a count of how many of each pronoun they used. I will calculate a perentage of how many informants used the pronouns versus not used. And finally, I will analyze the informants' demographics to search for patterns. My prediction is that less than 50% of the informants use the target pronouns, and the most used pronoun is "thee," based off my observations of the transcribed data.
+
+### The Analysis
+##### Counting the Second Person Singular
+scan for all sg2p and keep the rows, list the indecies, and add to a list
