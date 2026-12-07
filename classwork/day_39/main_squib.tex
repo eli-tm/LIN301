@@ -1,0 +1,142 @@
+\documentclass[12pt,letterpaper]{article}
+
+% ============================================
+% COMPILE WITH XeLaTeX! (Menu -> Compiler -> XeLaTeX)
+% ============================================
+
+\usepackage[margin=1in]{geometry}
+
+% Fonts: fontspec lets us pick a font that has IPA symbols
+\usepackage{fontspec}
+\setmainfont{Charis SIL}
+
+% Phonological rules
+\usepackage{phonrule}
+
+% Colors, for shading in tables
+\usepackage[table]{xcolor}
+
+% Extra symbols, like the pointing hand
+\usepackage{pifont}
+
+% Trees
+\usepackage[linguistics]{forest}
+
+% Numbered examples and interlinear glosses
+% (gb4e has to be loaded LAST!)
+\usepackage{gb4e}
+
+\title{Tea Talk: A Squib}
+\author{Dr.\ Mabel Hatter\\
+        University of Wonderland}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Sounds}
+
+My name is pronounced [ˈhæɾɚ] in the United States, but [ˈhætə] in England. In the
+United States, /t/ becomes a flap between two vowels, when the first one is
+stressed:
+
+\begin{exe}
+  \ex \phonb{t}{ɾ}{\'{V}}{V}
+  \label{ex:flap}
+\end{exe}
+
+\noindent The plural suffix agrees in voicing with the sound before it: \textit{cups}
+[kʌps], but \textit{mugs} [mʌɡz]. With alpha notation, one rule covers both:
+
+\begin{exe}
+  \ex \phonl{\phonfeat{$-$sonorant}}{[$\alpha$voice]}{\phonfeat{$-$sonorant \\ $\alpha$voice}}
+  \label{ex:voicing}
+\end{exe}
+
+\section{Words and Sentences}
+
+The Hatter drinks tea in many languages. In German, the verb comes second in a main
+clause, as in (\ref{ex:german-good}). If it comes at the end, as in
+(\ref{ex:german-bad}), the sentence is ungrammatical.
+
+\begin{exe}
+  \ex
+  \begin{xlist}
+    \ex
+    \gll Der Hutmacher trinkt Tee.\\
+         the.\textsc{nom} {hat maker} drink.\textsc{3sg} tea\\
+    \trans `The Hatter drinks tea.'
+    \label{ex:german-good}
+
+    \ex[*]{
+    \gll Der Hutmacher Tee trinkt.\\
+         the.\textsc{nom} {hat maker} tea drink.\textsc{3sg}\\
+    \trans `The Hatter drinks tea.'}
+    \label{ex:german-bad}
+  \end{xlist}
+\end{exe}
+
+\noindent In Italian, the Hatter is also mad:
+
+\begin{exe}
+  \ex
+  \gll Il Cappellaio Matto beve il tè.\\
+       the hatter mad drink.\textsc{3sg} the tea\\
+  \trans `The Mad Hatter drinks tea.'
+\end{exe}
+
+\noindent And in semantics, every hatter is mad:
+$\forall x\,(\textit{hatter}(x) \rightarrow \textit{mad}(x))$.
+
+\section{Constraints}
+
+In Wonderland, /tup/ `tea' is pronounced [tu]. Codas are not allowed, and it is
+better to delete a consonant than to add a vowel:
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|rrl||c|c|c|}
+    \hline
+    \multicolumn{3}{|c||}{/tup/} & NoCoda & Dep-V & Max-C \\
+    \hline\hline
+    a. &           & tup  & $\ast$! & \cellcolor{lightgray} & \cellcolor{lightgray} \\
+    \hline
+    b. & \ding{43} & tu   &         &                       & $\ast$ \\
+    \hline
+    c. &           & tupi &         & $\ast$!               & \cellcolor{lightgray} \\
+    \hline
+  \end{tabular}
+  \caption{/tup/ `tea' in Wonderland.}
+  \label{tab:tup}
+\end{table}
+
+\section{Structure}
+
+In \textit{The Hatter poured the tea}, the subject starts out inside the vP, and moves
+up to the specifier of TP. The verb moves, too: from V up to v.
+
+\begin{center}
+\begin{forest}
+  [TP
+    [DP\\The Hatter, name=SpecTP]
+    [T$'$
+      [T\\\textsc{past}]
+      [vP
+        [DP\\t, name=SpecvP]
+        [v$'$
+          [v\\pour, name=littlev]
+          [VP
+            [V\\t, name=bigV]
+            [DP [D\\the] [NP\\tea]]
+          ]
+        ]
+      ]
+    ]
+  ]
+  \draw[->] (SpecvP) to[out=south west, in=south] (SpecTP);
+  \draw[->] (bigV) to[out=south west, in=south] (littlev);
+\end{forest}
+\end{center}
+
+\end{document}

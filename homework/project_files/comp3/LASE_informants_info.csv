@@ -1,0 +1,74 @@
+Informant,Project,Sex,Age,Ethnicity ,Education level,Occupation,Town/City,County,State (Country),Latitude,Longitude,Fieldworker,Year interviewed,Notes
+1LIN CO,LASE,Male,80,White,Between 1 and 8 years,Unknown,Conisholme, Lincolnshire,England,53.425971,0.086584,"Lowman, Guy",1937-1938,
+2LIN SP,LASE,Male,70,White,Between 1 and 8 years,Laborer,Spanby, Lincolnshire,England,52.929262,0.373709,"Lowman, Guy",1937-1938,
+3LIN FL,LASE,Male,70,White,Between 1 and 8 years,Laborer,Way Dike Bank, Lincolnshire,England,53.425971,0.373709,"Lowman, Guy",1937-1938,
+5RUT BR,LASE,Male,Unknown,White,Unknown,Laborer,Parish Brooke, Rutalnd,England,52.6583,0.6396,"Lowman, Guy",1937-1938,Retired grazier
+7LEI HA,LASE,Male,Unknown,White,Unknown,Craftsman or foreman,Hallaton, Leicester,England,52.604902,1.139606,"Lowman, Guy",1937-1938,
+8NHP NE,LASE,Male,Unknown,White,Between 1 and 8 years,Farmer,Northhamptonshire, Soke Of Peterborough,England,52.345,0.8756,"Lowman, Guy",1937-1938,
+9NHP WA,LASE,Male,Unknown,White,Unknown,Unknown,Warmington, Northhamptonshire,England,52.273,0.8756,"Lowman, Guy",1937-1938,
+10NHP GU,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer,Grafton Underwood, Northhampton,England,53.5674,0.8654,"Lowman, Guy",1937-1938,Woodman and formerly farm laborer
+12NHP SI,LASE,Male,Unknown,White,Between 1 and 8 years,Operative,Silverstone, Northhamptonshire,England,52.453,0.8472,"Lowman, Guy",1937-1938,Timber work
+13BDF CA,LASE,Male,Unknown,White,Unknown,Unknown,Carlton, Bedfordshire,England,52.190368,0.604949,"Lowman, Guy",1937-1938,
+14HNT AL,LASE,Male,Unknown,White,Unknown,Unknown,Alconbury, Hunts,England,52.365737,0.251215,"Lowman, Guy",1937-1938,
+15HNT LE,LASE,Male,Unknown,White,Unknown,Operative,Leighton Bromswell, Huntingdonshire,England,52.4037,0.2428,"Lowman, Guy",1937-1938,"Shepherd, Groom, Yardman, Milkman"
+16CMB BU,LASE,Male,Unknown,White,Unknown,Laborer,Cambridgeshire,Burnt Fen,England,52.46,0.36,"Lowman, Guy",1937-1938,
+17CMB LI,LASE,Male,Unknown,White,Unknown,Unknown,Cambridgeshire, Isle Of Ely,England,52.410189,0.250697,"Lowman, Guy",1937-1938,
+18CMB KI,LASE,Male,Unknown,White,Between 1 and 8 years,Farmer,Kingston, Cambridgeshire,England,52.171278,0.043863,"Lowman, Guy",1937-1938,Farm and Laborer
+20NRF NE,LASE,Male,Unknown,White,No formal schooling,Laborer,Necton, Norfolk,England,52.651398,0.776995,"Lowman, Guy",1937-1938,
+21NRF ST,LASE,Male,Unknown,White,Unknown,Unknown,Stiffkey, Norfolk,England,52.95,0.934588,"Lowman, Guy",1937-1938,
+22NRF SW,LASE,Male,Unknown,White,Unknown,Unknown,South Walsham, Norfolk,England,52.664158,1.495999,"Lowman, Guy",1937-1938,
+23SUF IL,LASE,Male,Unknown,White,Unknown,Laborer,Ilketshall, Suffolk,England,52.416126,1.454339,"Lowman, Guy",1937-1938,
+24SUF MA,LASE,Male,Unknown,White,Unknown,Unknown,Martlesham, Suffolk,England,52.076661,1.283385,"Lowman, Guy",1937-1938,
+25SUF HO,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, Honington, Suffolk,England,52.334851,0.795566,"Lowman, Guy",1937-1938,
+26SUF BU,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, Buxhall, Suffolk,England,52.180743,0.921741,"Lowman, Guy",1937-1938,Horseman (Farm Laborer)
+29ESS LS,LASE,Male,Unknown,White,Unknown,Laborer, Little Sampford, Essex,England,51.97743,0.404152,"Lowman, Guy",1937-1938,
+30ESS ST,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, Steeple, Essex,England,51.69246,0.799892,"Lowman, Guy",1937-1938,Horseman  
+31ESS AB,LASE,Male,Unknown,White,At least some high school,Farmer, Abridge, Essex,England,51.650947,0.118661,"Lowman, Guy",1937-1938,"Gardening-farm, Agricultural Laborer"
+33MID MI,LASE,Male,Unknown,White,Between 1 and 8 years,Unknown, South Mimms, Middlesex,England,51.499998,0.416665,"Lowman, Guy",1937-1938,
+34MID CR,LASE,Female,Unknown,White,Between 1 and 8 years,Service worker, Cranford, Middlesex,England,51.499998,0.416665,"Lowman, Guy",1937-1938,Education = Sunday School; washerwoman
+35MID HA,LASE,Male,Unknown,White,At least some high school,Laborer, Harefield, Middlesex,England,51.499998,0.416665,"Lowman, Guy",1937-1938,Garden Laborer
+37HRT AN,LASE,Male,Unknown,White,Between 1 and 8 years,Unknown, Anstey, Herfordshire,England,51.8098,0.2377,"Lowman, Guy",1937-1938,
+38HRT BO,LASE,Male,Unknown,White,Between 1 and 8 years,Unknown, Bovingdon, Hertford,England,51.8098,0.2377,"Lowman, Guy",1937-1938,
+40BCK PA,LASE,Male,Unknown,White,At least some high school,Private household worker or gardener, Parmoor, Buckinghamshire,England,51.599638,0.853291,"Lowman, Guy",1937-1938,Gardener
+41BCK LE,LASE,Female,Unknown,White,Unknown,Keeping house, Leckhampstead, Buckingham,England,51.997255,0.973545,"Lowman, Guy",1937-1938,House widow
+42SUR PE,LASE,Male,~55,White,Unknown,Unknown, Peaslake, Surrey,England,51.191624,0.446477,"Collins, Henry",1950,"born in same house, goes around with locals; in army in France 1916-1918; not been away since then"
+43SUR BE,LASE,Male,Unknown,White,Unknown,Unknown, Betchworth, Surrey,England,51.239025,0.266599,"Collins, Henry",1950,
+44SUR DL,LASE,Male,Unknown,White,Unknown,Unknown, Dlde, Surrey,England,51.191624,0.266599,"Collins, Henry",1950,
+45KEN HO,LASE,Male,Unknown,White,Unknown,Unknown, Hoo, Kent,England,51.43582,0.443851,"Collins, Henry",1950,
+46KEN HE,LASE,Male,~51,White,Unknown,Unknown, Headcorn, Kent,England,51.165678,0.626555,"Collins, Henry",1950,
+47KEN HA,LASE,Male,~55,White,Unknown,Unknown, Hastingleigh, Kent,England,51.16519,0.996444,"Collins, Henry",1950,(second informant)
+48SUS DE,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, East Dean, Sussex,England,50.911376,0.7028,"Lowman, Guy",1937-1938,Shepherd 
+49SUS WE,LASE,Male,Unknown,White,Between 1 and 8 years,Unknown, Wepham, Sussex,England,50.866788,0.517752,"Lowman, Guy",1937-1938,
+50SUS LO,LASE,Male,Unknown,White,Unknown,Unknown, Loxwood, Sussex,England,51.065842,0.505062,"Collins, Henry",1950,was in Devonshire regiment from 1914-1918
+54BRK BL,LASE,Male,Unknown,White,Unknown,Unknown, Bleabury, Berkshire,England,51.156729,1.459619,"Lowman, Guy",1937-1938,
+55BRK CB,LASE,Male,Unknown,White,Unknown,Unknown, Compton Beauchamp, Berkshire,England,51.282238,1.257679,"Lowman, Guy",1937-1938,
+56BRK CO,LASE,Male,Unknown,White,Unknown,Unknown, Compton, Berkshire,England,51.515595,1.2452,"Lowman, Guy",1937-1938,
+57HMP TI,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, West Tisted, Hampshire,England,51.057533,1.061719,"Lowman, Guy",1937-1938,"Shepherd, Farm Laborer"
+58HMP LW,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, Lower Wield, Hampshire,England,51.156729,1.091461,"Lowman, Guy",1937-1938,Shepherd 
+59HMP IB,LASE,Male,Unknown,White,At least some high school,Laborer, Ibthorpe, Hampshire,England,51.282238,1.459619,"Lowman, Guy",1937-1938,
+60HMP MD,LASE,Male,Unknown,White,Unknown,Unknown, Micheldever, Hampshire,England,51.157372,1.257679,"Lowman, Guy",1937-1938,
+61WIL MA,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, Manton, Wiltshire,England,51.415223,1.755158,"Lowman, Guy",1937-1938,Shepherd 
+62WIL CO,LASE,Male,Unknown,White,Unknown,Unknown, Compton Bassett, Wiltshire,England,51.448204,1.947842,"Lowman, Guy",1937-1938,
+64DOR SH,LASE,Male,Unknown,White,Unknown,Unknown, Handley, Dorset,England,50.954945,2.023858,"Lowman, Guy",1937-1938,Education = Sunday School
+65DOR HA,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, Halstock, Dorset,England,50.870259,2.656138,"Lowman, Guy",1937-1938,Shepherd 
+67DEV CU,LASE,Male,Unknown,White,Unknown,Unknown, Cullompton, Devon,England,50.857902,3.392756,"Lowman, Guy",1937-1938,
+68DEV RA,LASE,Male,Unknown,White,At least some high school,Laborer, Rose Ash, Devon,England,50.982336,3.726285,"Lowman, Guy",1937-1938,
+69DEV DR,LASE,Male,Unknown,White,Unknown,Unknown, Parish South Tawton, Devon,England,50.992794,4.480064,"Lowman, Guy",1937-1938,
+70DEV HA,LASE,Male,Unknown,White,Unknown,Unknown, Hartland, Devon,England,50.992794,4.480064,"Lowman, Guy",1937-1938,
+71DEV HA,LASE,Female,Unknown,White,Unknown,Unknown, Hartland, Devon,England,50.992794,4.480064,"Lowman, Guy",1937-1938,
+72DEV CH,LASE,Male,Unknown,White,Unknown,Unknown, Challacombe, Devon,England,51.153233,3.868389,"Lowman, Guy",1937-1938,
+74SOM PY,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, Pylle, Somerset,England,51.14167,2.560769,"Lowman, Guy",1937-1938,Farm work
+75SOM HA,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, Smithams Hill, Somerset,England,51.14167,3.166613,"Lowman, Guy",1937-1938,Farm work
+77SOM CO,LASE,Male,Unknown,White,Unknown,Unknown, Cothelstone, Somerset,England,51.079725,3.166613,"Lowman, Guy",1937-1938,
+78GLO CH,LASE,Male,Unknown,White,At least some high school,Laborer, Christchurch, Gloucestershire,England,51.81295,2.622946,"Lowman, Guy",1937-1938,Formerly farm and pit (coal) work
+79GLO AV,LASE,Male,Unknown,White,Unknown,Unknown, Avening, Gloucestershire,England,51.675955,2.178157,"Lowman, Guy",1937-1938,
+80GLO CH,LASE,Male,Unknown,White,Between 1 and 8 years,Unknown, Chedworth, Gloucestershire,England,51.804903,1.921832,"Lowman, Guy",1937-1938,
+81GLO LO,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, Longborough, Gloucestershire,England,51.964255,1.73681,"Lowman, Guy",1937-1938,
+83OXF KE,LASE,Male,Unknown,White,At least some high school,Laborer, Kencott, Oxfordshire,England,51.71675,1.384048,"Lowman, Guy",1937-1938,
+84OXF AS,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, Asthall, Oxfordshire,England,51.80575,1.561048,"Lowman, Guy",1937-1938,
+85OXF PY,LASE,Male,Unknown,White,Unknown,Laborer, Pyrton, Oxfordshire,England,51.669282,1.028455,"Lowman, Guy",1937-1938,
+86OXF DE,LASE,Male,Unknown,White,Between 1 and 8 years,Unknown, Deddington, Oxfordshire,England,51.981449,1.321211,"Lowman, Guy",1937-1938,
+88WAR IL,LASE,Male,Unknown,White,Between 1 and 8 years,Unknown, Ilmington, Warwickshire,England,52.089038,1.693439,"Lowman, Guy",1937-1938,
+89WAR WO,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, Wolvey, Warwickshire,England,52.48702,1.367896,"Lowman, Guy",1937-1938,Roadman
+90WAR CC,LASE,Male,Unknown,White,Between 1 and 8 years,Laborer, Coughton Court, Warwicshire,England,52.48702,1.378796,"Lowman, Guy",1937-1938,"""Odd Man"""
+92WOR AL,LASE,Male,Unknown,White,Unknown,Unknown, Alton, Worcestershire,England,52.170164,2.202501,"Lowman, Guy",1937-1938,

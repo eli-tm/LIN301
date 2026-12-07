@@ -1,0 +1,122 @@
+\documentclass[12pt,letterpaper]{article}
+
+% ============================================
+% The PREAMBLE: everything before \begin{document}
+% ============================================
+
+% Page size and margins
+\usepackage[margin=1in]{geometry}
+
+% Pictures
+\usepackage{graphicx}
+
+% Clickable links
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% Information for the title
+\title{Where Is the Tea?\\
+       Counting Words in \textit{Alice's Adventures in Wonderland}}
+\author{Dr.\ Mabel Hatter\\
+        University of Wonderland}
+\date{\today}
+
+% ============================================
+% The DOCUMENT: everything you see in the PDF
+% ============================================
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Where does tea show up in \textit{Alice's Adventures in Wonderland}? I counted every
+use of the words \textit{tea} and \textit{Hatter} in each chapter, using Python and
+pandas. Most of the tea is in a single chapter, but the Hatter carries it with him
+to the end of the book.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+\label{sec:intro}
+
+Lewis Carroll's \textit{Alice's Adventures in Wonderland} (1865) is famous for its
+tea party. But is tea \textbf{only} at the tea party? In this paper, I count where
+tea appears in the book, and where the Hatter appears with it.\footnote{I am, of
+course, a Hatter myself. I have tried not to let this affect my results.}
+
+The text comes from
+\href{https://www.gutenberg.org/ebooks/11}{Project Gutenberg}. My methods are in
+Section~\ref{sec:methods}, and my results are in Section~\ref{sec:results}.
+
+\section{Data and Methods}
+\label{sec:methods}
+
+\subsection{The Text}
+
+I downloaded the plain-text version of the book, and removed the Project Gutenberg
+header and footer. I then split the book into its twelve chapters.
+
+\subsection{Counting}
+
+For each chapter, I did three things:
+
+\begin{enumerate}
+  \item made every word lowercase;
+  \item split the chapter into words;
+  \item counted \textit{tea} and \textit{hatter}.
+\end{enumerate}
+
+\noindent My tools were:
+
+\begin{itemize}
+  \item Python
+  \item pandas
+  \item a great deal of tea
+\end{itemize}
+
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:counts} shows every chapter where \textit{tea} or \textit{Hatter}
+appears at least once.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{lrr}
+    \hline
+    Chapter & \textit{tea} & \textit{Hatter} \\
+    \hline
+    1  & 1  & 0  \\
+    6  & 0  & 2  \\
+    7  & 12 & 33 \\
+    11 & 5  & 21 \\
+    12 & 1  & 0  \\
+    \hline
+  \end{tabular}
+  \caption{Uses of \textit{tea} and \textit{Hatter}, by chapter.}
+  \label{tab:counts}
+\end{table}
+
+Of the 19 uses of \textit{tea}, 12 are in Chapter 7, ``A Mad Tea-Party'': that's
+about 63\% of the book's tea. A teacup is shown in Figure~\ref{fig:teacup}, for
+readers who have never seen one.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.25\textwidth]{teacup.png}
+  \caption{A teacup.}
+  \label{fig:teacup}
+\end{figure}
+
+\section{Discussion}
+
+As Table~\ref{tab:counts} shows, the tea and the Hatter travel together: the Hatter
+brings his tea to the trial in Chapter 11. Tea in Chapters 1 and 12 has nothing to
+do with the Hatter at all.
+
+\section{Future Work}
+
+Next, I want to compare tea parties in \textit{Alice} in English, French, and
+Italian. See Section~\ref{sec:intro} for why this matters.
+
+\end{document}
