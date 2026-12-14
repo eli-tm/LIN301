@@ -117,7 +117,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="load-and-check-data" class="level3">
 <h3 class="anchored" data-anchor-id="load-and-check-data">Load and Check Data</h3>
 <p>The data I saved in the .csv loaded up just fine. The additional cleaning I found I needed to do from component 2 is to delete the “cont’d” informant numbers from the rows. This is because “cont’d” is just a page 2 of the corresponding INF numbers, and since none of which contain the target pronouns, they don’t add any valuable information to the analysis. To do this, I used <em>skiprows</em> to read the .csv without the rows that contain the unneeded data.</p>
-<div id="05a39d06" class="cell" data-execution_count="1">
+<div id="865b7833" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>lase_df <span class="op">=</span> pd.read_csv(<span class="st">"project2_te.csv"</span>, skiprows <span class="op">=</span> <span class="kw">lambda</span> x: x <span class="kw">in</span> [<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>]) <span class="co"># skips the cont'd rows</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>lase_df <span class="op">=</span> lase_df.fillna(<span class="st">""</span>) <span class="co"># fills NaN with empty strings</span></span>
@@ -133,7 +133,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="finding-the-infs-and-their-percentage" class="level5">
 <h5 class="anchored" data-anchor-id="finding-the-infs-and-their-percentage">Finding the INFs and Their Percentage</h5>
 <p>The first step of analyzing the data was to scan for all singular second person (sg2p) pronouns, keep the rows of the dataframe with the pronouns, list the indicies (informants), and add them to a list. This isolates the informants (INFs) who used sg2p pronouns from the rest of the bunch. I then used simple calculation to get the percentage of INFs who used the sg2p pronouns out of the total INFs.</p>
-<div id="bd534cae" class="cell" data-execution_count="2">
+<div id="48fe5882" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sg2p <span class="op">=</span> [<span class="st">"thee"</span>, <span class="st">"thou"</span>, <span class="st">"thine"</span>, <span class="st">"theeself"</span>]  </span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> has_2p(cell):</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> word <span class="kw">in</span> cell.split():   <span class="co"># splits each word in each cell of a spreadsheet</span></span>
@@ -156,7 +156,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="creating-a-new-dataframe" class="level5">
 <h5 class="anchored" data-anchor-id="creating-a-new-dataframe">Creating a New DataFrame</h5>
 <p>Using the new list of INFs, I needed to create a dataframe with INF IDs as indicies, pronouns as columns, and counts as data. This is the main table of my analysis, which shows how many times each INF of interest used each pronoun.</p>
-<div id="b1b3eb02" class="cell" data-execution_count="3">
+<div id="59b1a78b" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>only_sg <span class="op">=</span> lase_df.loc[tinf]</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>only_sg <span class="op">=</span> only_sg[only_sg.columns.drop(<span class="bu">list</span>(only_sg.<span class="bu">filter</span>(regex<span class="op">=</span><span class="st">'comments'</span>)))]   <span class="co"># deleting all "comments" columns</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>only_sg <span class="op">=</span> only_sg.transpose() <span class="co"># swapping rows and columns</span></span>
@@ -199,7 +199,7 @@ LASE90     3     1      0         0</code></pre>
 </div>
 </div>
 <p>To further visualize the data, I created a bar graph to show the counts of INFs who used each pronoun, including the INFs who didn’t use any. This shows which pronouns are more common than others.</p>
-<div id="6b6bb3b1" class="cell" data-execution_count="4">
+<div id="25f560ba" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>user_labels <span class="op">=</span> [<span class="st">"Did Not Use"</span>, <span class="st">'Thee'</span>, <span class="st">'Thou'</span>, <span class="st">'Thine'</span>, <span class="st">'Theeself'</span>]</span>
@@ -227,7 +227,7 @@ LASE90     3     1      0         0</code></pre>
 <section id="creating-an-even-smaller-dataframe" class="level5">
 <h5 class="anchored" data-anchor-id="creating-an-even-smaller-dataframe">Creating an Even Smaller DataFrame</h5>
 <p>Next, I narrowed the data down even more to get just the counts of the pronouns to get the frequency of each pronoun. This used a sumple .sum() function. I then turned the resulting table into a simple bar plot.</p>
-<div id="7820a583" class="cell" data-execution_count="5">
+<div id="76be94b5" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pn_total <span class="op">=</span> pn_data.<span class="bu">sum</span>()</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pn_total)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -260,7 +260,7 @@ dtype: int64</code></pre>
 <section id="sociolinguistic-analysis" class="level5">
 <h5 class="anchored" data-anchor-id="sociolinguistic-analysis">Sociolinguistic Analysis</h5>
 <p>The second part of my analysis was to introduce another dataframe made of the demographic information of the INFs. Before importing the .csv, I noticed INFs 36 and 76 were missing, so I added a blank row for both of them manually in excel. I also determined that with the available data, the only categories I will compare are education level, occupation, and county the INFs were from. I imported the .csv, cleaned it, lined it up with the old dataframe, and created functions to analyze them. These functions work together to scan an entire column, grab the counts of all the unique entries, and create a dictionary out of the counts with the values being percentages. This is to be used to show what the INFs of interest have in common with each other.</p>
-<div id="5b4b1202" class="cell" data-execution_count="6">
+<div id="c574e44f" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>inf_df <span class="op">=</span> pd.read_csv(<span class="st">"LASE_infs_info.csv"</span>, dtype<span class="op">=</span><span class="st">"str"</span>, skipinitialspace<span class="op">=</span><span class="va">True</span>, encoding<span class="op">=</span><span class="st">"windows-1252"</span>) <span class="co"># opening up the new data</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>inf_df.set_index(<span class="st">"Informant"</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>inf_df.index <span class="op">=</span> all_inf <span class="co"># matching the INF IDs</span></span>
@@ -295,7 +295,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>To visualize this data, I chose to represent education level and occupation in pie charts. I created a function to easiestly run code on both categories that would create dictionaries of the data on all INFs <em>and</em> just the INFs of interest. It then creates pie charts displayed in one figure. One thing I couldn’t figure out how to do was keep the colors of the pie chart slices consistent across both pie charts while keeping the function applicable to both categories.</p>
-<div id="c731bbeb" class="cell" data-execution_count="7">
+<div id="29cc15a5" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># making a function</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> visualize_pies(column): <span class="co"># one big function to make 4 total pie charts</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  data1 <span class="op">=</span> <span class="bu">list</span>(percentagize(inf_df[column]).values())</span>
@@ -336,14 +336,14 @@ dtype: int64</code></pre>
 </figure>
 </div>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="39">
+<div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>(&lt;Figure size 960x384 with 2 Axes&gt;,
  array([&lt;Axes: title={'center': 'All INFs'}&gt;,
         &lt;Axes: title={'center': 'SG2P Users'}&gt;], dtype=object))</code></pre>
 </div>
 </div>
 <p>The above figures show that the majority of the INFs of interest had between 1-8 years of formal schooling and are laborers. Next was the task of visualizing the counties of the INFs. Since there were too many items to fit pleasantly on a pie chart, I chose to make a grouped bar chart to display both groups at once.</p>
-<div id="f1aa7307" class="cell" data-execution_count="8">
+<div id="4f548b05" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>tinf_counties <span class="op">=</span> <span class="bu">list</span>(percentagize(tinf_df[<span class="st">'County'</span>])) <span class="co"># counties of group INFs</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>all_counties <span class="op">=</span> <span class="bu">list</span>(percentagize(inf_df[<span class="st">'County'</span>])) <span class="co"># counties of all INFs</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>zero_counties <span class="op">=</span> <span class="bu">list</span>(<span class="bu">set</span>(all_counties) <span class="op">-</span> <span class="bu">set</span>(tinf_counties)) <span class="co"># counties of none of the group INFs</span></span>
