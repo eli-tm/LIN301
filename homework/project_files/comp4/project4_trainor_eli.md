@@ -32,6 +32,8 @@ When you list the patterns of 'll', you say "when 'll' ends a word, it is always
 
 ## My Revision Plan
 
-- ...
-- ...
-- ...
+- Add how I made the map on both research page and paper
+- Change pandasmonium to pandas (I swear its full name was pandasmonium LOL)
+- Cut the introduction down (or out)
+- Cut the TOC out
+- Finish results and discussion
