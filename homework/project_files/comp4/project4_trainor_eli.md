@@ -21,7 +21,9 @@
 3. First sentence of Data and Methods seems incomplete maybe?
 4. Uncapitalized T in Data and Methods "this text was analuzed using..."
 5. Uncapitalized T in Results, second paragraph "there is greater variation in the..." 
+
 (all within the research page)
+
 1. Uncapitalized H at the start of Explanation of Table (for consistency)
 2. Because of the font of the project page, I couldn't tell if the 2 phonemes you were talking about were L and the L fricative or L and Dark L (they look very similar in IPA), but after reading your paper, the confused cleared up. It might help to put the full government names of the phonemes (ie. voiceless lateral fricative) on your website as well.
 3. A lot of letters beginning a sentence are uncapitalized and I'm assuming this is a stylistic choice (if not, it reads like one and I think it's perfectly acceptible!) But in case it's not, it might be worth combing through the code and capitalizing them. I was pickier with the summary because blah blah prescriptive academic writing.
