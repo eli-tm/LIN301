@@ -161,3 +161,12 @@ plt.legend()
 plt.savefig("figures/counties.png")
 plt.show()
 ```
+
+### Revisions
+- I revised the functions I used to filter for 2PSG pronouns so they used regex to find the 2PSG pronouns
+- I deleted the pie charts showing education level and occupation as I think they would best fit in a different project (and I had no room to include them in my final paper)
+- Typos fixed
+- Added source for the site I used to make the map figure
+- Cut down significantly on the paper length and saved the previous draft to use in a larger project
+
+##### No AI was used in the making of this project, from start to finish.
